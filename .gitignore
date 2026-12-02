@@ -3,3 +3,7 @@ dist
 dist-electron
 release
 local/
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
