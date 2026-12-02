@@ -1,0 +1,155 @@
+/* The invoice itself: an A4 sheet, laid out like the Fakturoid example. */
+
+.invoice-page {
+  --ink: #111;
+  --muted: #555;
+  --rule: #c8c8c8;
+  --bar: #5a5a5a;
+
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  padding: 14mm 9.5mm 10mm;
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+.invoice-page * { box-sizing: border-box; }
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 14.5mm;
+  row-gap: 8mm;
+}
+
+.inv-title-bar { height: 3px; background: var(--bar); margin-bottom: 3.5mm; }
+.inv-title {
+  margin: 0;
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.inv-title span { color: var(--bar); }
+
+.inv-dash { width: 5mm; height: 1px; background: var(--ink); margin-bottom: 3mm; }
+.inv-section-title {
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 8.6pt;
+  margin-bottom: 4.5mm;
+}
+.inv-party-name { font-weight: 700; font-size: 10pt; }
+.inv-muted { color: var(--muted); }
+
+.inv-block { margin-top: 5.5mm; }
+.inv-row { display: flex; justify-content: space-between; gap: 4mm; }
+.inv-label { color: var(--muted); }
+
+.inv-items {
+  width: 100%;
+  margin-top: 13mm;
+  border-collapse: collapse;
+}
+.inv-items th {
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 8pt;
+  padding: 0 0 1.2mm;
+  border-bottom: 1px solid var(--rule);
+}
+.inv-items td {
+  padding: 1.6mm 0;
+  vertical-align: top;
+}
+.inv-items tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
+.inv-items .qty { width: 9mm; text-align: center; }
+.inv-items .unit { width: 9mm; padding-left: 2mm; }
+.inv-items td:nth-child(3) { padding-left: 3mm; }
+.inv-items .num { text-align: right; white-space: nowrap; padding-left: 6mm; }
+
+.inv-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2mm;
+  margin-top: 9mm;
+}
+.inv-qr {
+  margin: 0;
+  width: 36mm;
+  padding: 3mm 3mm 1mm;
+  border: 1px solid #eee;
+  text-align: center;
+}
+.inv-qr img { width: 100%; display: block; image-rendering: pixelated; }
+.inv-qr figcaption { color: #888; font-size: 8.5pt; margin-top: 0.5mm; }
+
+.inv-vat {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 5mm;
+  font-size: 8.4pt;
+}
+.inv-vat th {
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 7.6pt;
+  text-align: left;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid var(--rule);
+}
+.inv-vat td { padding: 0.8mm 0; }
+.inv-vat .num { text-align: right; white-space: nowrap; padding-left: 4mm; }
+
+.inv-total-bar { height: 3px; background: var(--bar); }
+.inv-total-label {
+  text-align: right;
+  color: var(--muted);
+  font-size: 8.4pt;
+  text-transform: uppercase;
+  margin-top: 2mm;
+}
+.inv-total {
+  text-align: right;
+  font-size: 13.5pt;
+  font-weight: 700;
+  color: var(--bar);
+  margin-top: 2mm;
+}
+
+.inv-footer {
+  position: absolute;
+  left: 9.5mm;
+  right: 9.5mm;
+  bottom: 12mm;
+  font-size: 7.6pt;
+  color: #333;
+}
+
+/* ---------- printing (used by Export PDF) ---------- */
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body, #root { margin: 0; padding: 0; background: #fff !important; height: auto; overflow: visible; }
+  .app-chrome { display: none !important; }
+  .app, .preview-pane, .preview-scroll, .preview-scale {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    background: none !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+  }
+  .invoice-page { box-shadow: none !important; }
+}
