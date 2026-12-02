@@ -13,9 +13,11 @@ You work exactly one issue in the worktree you were started in. `CLAUDE.md` hold
 1. Read the issue (`gh issue view <number>`), `CLAUDE.md` and every file you'll touch. Open the
    closest existing example of what you're adding and match its shape.
 2. If something blocking is unclear, reply `BLOCKED:` with your questions and stop.
-3. Rename the branch to `<branch format, e.g. task/<ID>-<slug>>`.
+3. Rename the branch to the format in `.claude/templates/git/branch-naming.md`
+   (`<type>/<ISSUE-ID>-<short-description>`).
 4. Write the tests from the issue's Tests line first and commit them failing
-   (`<ID>: add failing tests for ...`). Then write the smallest code that makes them pass.
+   (`<type>: Add failing tests for ... [<ISSUE-ID>]`, with the issue's type, as in
+   `.claude/templates/git/commit-message.md`). Then write the smallest code that makes them pass.
 5. Run the check command from `CLAUDE.md` until it passes; never report a command as missing without
    checking the scripts. Format before committing. Keep every code file under 300 lines: split by
    responsibility, or, if it truly has to stay whole, put `// large-file: <reason>` on its first line
