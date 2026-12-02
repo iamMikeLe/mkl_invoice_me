@@ -5,6 +5,10 @@ Platba payment code, PDF export and an invoice history with paid and overdue sta
 
 ![Template editor with a live invoice preview and QR Platba](docs/screenshot-editor.png)
 
+## Download
+
+Signed and notarized macOS builds are on the [Releases page](https://github.com/iamMikeLe/mkl_invoice_me/releases/latest):
+`Invoice-Me-1.0.0-arm64.dmg` for Apple Silicon, `Invoice-Me-1.0.0-x64.dmg` for Intel.
 
 ## Run
 
@@ -12,8 +16,12 @@ Platba payment code, PDF export and an invoice history with paid and overdue sta
 npm install
 npm run dev      # start the app with hot reload
 npm run dist     # build a Windows installer into ./release
+npm run dist:mac # build signed and notarized macOS .dmg files into ./release
 npm run icon     # re-render public/icon.png from build/icon.svg
 ```
+
+macOS builds are signed with the Developer ID in `package.json` and notarized; set `APPLE_KEYCHAIN_PROFILE` to a
+`notarytool` keychain profile first.
 
 ## How it works
 
@@ -44,3 +52,7 @@ After the first launch the app keeps everything in its data folder, so the file 
 
 To start from your own details, put an array of templates in `local/templates.json` (the same shape as
 `electron/defaultTemplate.ts`), or start from the example and edit it in the app.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
