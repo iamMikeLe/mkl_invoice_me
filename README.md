@@ -3,6 +3,9 @@
 A desktop app for Czech freelancers to create invoices from reusable templates: numbering series, optional VAT, a QR
 Platba payment code, PDF export and an invoice history with paid and overdue status. Electron, React, TypeScript, Vite.
 
+![Template editor with a live invoice preview and QR Platba](docs/screenshot-editor.png)
+
+
 ## Run
 
 ```bash
@@ -29,7 +32,9 @@ npm run icon     # re-render public/icon.png from build/icon.svg
   Exporting a number that already exists replaces that history entry, after you confirm.
 - **QR Platba**: generated from the bank account (Czech `number/bank` or IBAN), total, VS and due date.
 
-Data is stored in `%APPDATA%\Invoice Me\` (`templates.json`, `invoices.json`).
+![An issued invoice in the history](docs/screenshot-history.png)
+
+Data is stored in the app data folder (`templates.json`, `invoices.json`): `~/Library/Application Support/Invoice Me/` on macOS, `%APPDATA%\Invoice Me\` on Windows.
 
 ## Your own details
 
